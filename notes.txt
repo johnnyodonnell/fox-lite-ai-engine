@@ -20,6 +20,9 @@
             wins in 100.
         * Full idea, test results and next tests:
             training/suit-symmetry.md
+    - Search
+        * Search may have limited effectiveness, see
+            training/search/README.md
 
 * Successful attempts
     - Train model to play good rounds instead of good matches
