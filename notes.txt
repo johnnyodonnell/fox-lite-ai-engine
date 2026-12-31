@@ -7,6 +7,12 @@
             feels much less human when you play against it. In
             some of our early attempts, we had PIMC solve the last
             ~5-6 tricks and it was impossible for me to beat.
+        * I did some analysis with Claude and I think this approach
+            is actually less likely to produce a better bot than an
+            approach that uses a neural network if the effort put
+            into both approaches is equal. Our neural network already
+            outperforms the PIMC bot that I thought was impossible
+            to beat.
     - Any of the current approaches but with a bigger net
     - Some type of CFR implementation
         * This feels a little bit more complext, and something outside
@@ -23,6 +29,29 @@
     - Search
         * Search may have limited effectiveness, see
             training/search/README.md
+        * I'm still not sure why search is so effective for our
+            chess-ai-engine
+            (https://github.com/johnnyodonnell/chess-ai-engine)
+            and moderately effective for our euchre-ai-engine
+            (https://github.com/johnnyodonnell/euchre-ai-engine)
+            but not effective for this engine. The notes that
+            Claude wrote up in the .md file mentioned above are
+            helpful, but I'm still not satisfied with that answer.
+            Initially, I thought it might be because this game has
+            a dynamic target where you either want to win a lot of
+            tricks or very few, and it depends very much on what your
+            opponent is doing; however, I'm now skeptical that that
+            is the actual reason. Instead, I think it might be that our
+            chess engine is a closer approximation of the Nash equilibrium
+            than our fox-lite model is. Because chess is closer to the
+            Nash equilibrium, search helps it; whereas, for our fox-lite
+            model, search just takes its already existing gaps and
+            excerbates them so that models that can already exploit those
+            existing gaps can exploit them even more so. But this is just
+            a theory, and I have no evidence yet to back this up.
+            Regardles, I want to come back to this at some point and try
+            to make search work for this engine.
+
 
 * Successful attempts
     - Train model to play good rounds instead of good matches
