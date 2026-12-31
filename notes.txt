@@ -13,6 +13,13 @@
             of my area of comfort right now. But this keeps coming up
             and could be a good idea to try at some point.
         * Some of the ideas recommended include DeepCFR and ReBeL
+    - Make the network treat the two non-trump suits the same
+        * Swapping them doesn't change the game, but our current
+            network then picks a different card 32% of the time.
+            Fixing this in a new run should be worth about 1 to 2
+            wins in 100.
+        * Full idea, test results and next tests:
+            training/suit-symmetry.md
 
 * Successful attempts
     - Train model to play good rounds instead of good matches
