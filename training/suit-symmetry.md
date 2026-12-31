@@ -108,11 +108,31 @@ wins in 100 against run7 h00024.
 | Tied weights against normal | 54 (48 to 61, depending on the run) |
 | Tied weights with half the rounds against normal | 26 |
 
-- **A fixed order learned fastest here.** At full size it lost to the normal design (39 in
-  100), but with a quarter fewer rounds. A rerun with equal rounds had been started but
-  wasn't finished when this was written.
+- **A fixed order learned fastest here,** and probably at full size too
+  ([see below](#full-size-from-zero)).
 - **Tied weights don't replace training rounds.** In theory every game counts twice with
   them, but half the rounds were clearly not enough.
+
+### Full size from zero
+
+One network with a fixed order and two normal ones, each trained from zero for 3.9 million
+rounds with the same settings (wins in 100, ±0.4 to 0.6):
+
+| Against | Fixed order | Normal, asked once (both runs) | Normal, asked both ways (first run) |
+| --- | --- | --- | --- |
+| run7 h00024 | **26.4** | 22.6 and 23.5 | 23.6 |
+| run7 h00003 | **35.0** | 29.3 and 30.7 | 30.7 |
+| run6 h00040 | **38.3** | 31.9 and 33.2 | 33.0 |
+| run1 h00019 | **48.6** | 42.5 and 43.8 | 43.7 |
+
+Head to head, the fixed order won 58.4 and 56.4 in 100 against the two normal networks
+asked once.
+
+- **The fixed order was ahead everywhere,** also of the normal network asked both ways.
+- **It's only one run, though.** An earlier one with a quarter fewer rounds (2.9 million)
+  got just 39 in 100 against the first normal network. That's a bigger gap than we'd expect
+  from the missing rounds alone, so luck probably played a part in at least one of the two.
+- **Tied weights haven't been tried at full size yet.**
 
 ### Imitation against self-play from zero
 
@@ -224,8 +244,8 @@ A new run is only worth it if it beats `more_avg` asked both ways.
 
 ## Next tests on asus-nvidia
 
-These need the GPU, so they haven't been run. They're in order, because each result
-decides what is worth testing next.
+These need the GPU, so they haven't been run, except for a part of test 3. They're in
+order, because each result decides what is worth testing next.
 
 1. **Can a full-size network with tied weights imitate the best player?** Let `more_avg`,
    asked both ways, judge a few million positions. Train a tied and a normal network on
@@ -236,8 +256,10 @@ decides what is worth testing next.
    of `more_avg` asked both ways. This is the most important test, because self-play after
    imitation added nothing in the small networks.
 3. **Which fix learns best from zero?** Compare tied weights, fixed order and the normal
-   design after the same number of rounds (3.9 million took 8 minutes). This is only needed
-   if test 2 fails, or if a run from zero is preferred anyway.
+   design after the same number of rounds (3.9 million took 8 minutes). In a
+   [first run](#full-size-from-zero), the fixed order beat the normal design. Tied weights
+   and the repeat runs are still missing. This is only needed if test 2 fails, or if a run
+   from zero is preferred anyway.
 4. **Does a wider network help?** Tying leaves only half of the weights free, so try more
    channels with the same training time. In the small networks, more channels helped. In an
    earlier full-size test, 4 extra layers didn't.
@@ -265,4 +287,7 @@ The test programs and networks aren't in this repo. They're on asus-nvidia, in
 - `search/v5`: the full-size GPU trainer (`learn3.py`), the matches (`final2.py`,
   `modes.py`) and the best network so far (`runs/more_avg.npz`, with the same weight names
   as `net.py`)
-- `search/v7/results/queue6.log`: the rerun of the fixed order from zero, under "8b"
+- `search/v7/results`: the full-size runs from zero, in `queue6.log` (under "8b") and
+  `seed2.log`. The first normal one and the shorter one with a fixed order are in
+  `search/v5/results/suits.log`. The networks are in `search/v5/runs`: `new2l_avg` (fixed
+  order), `new0_avg` and `young_b_avg` (normal)
